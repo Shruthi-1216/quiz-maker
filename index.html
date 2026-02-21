@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Maker App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4e73df, #1cc88a);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .quiz-container {
+            background: white;
+            width: 400px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .option {
+            margin: 10px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: none;
+            background: #4e73df;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2e59d9;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h2>Simple Quiz Maker</h2>
+    <div id="quiz">
+        <p id="question"></p>
+        <div id="options"></div>
+        <button onclick="nextQuestion()">Next</button>
+        <div id="result"></div>
+    </div>
+</div>
+
+<script>
+
+    // ✏️ EDIT YOUR QUESTIONS HERE
+    const quizData = [
+        {
+            question: "What is the capital of India?",
+            options: ["Mumbai", "Delhi", "Chennai", "Kolkata"],
+            answer: "Delhi"
+        },
+        {
+            question: "Which language runs in browser?",
+            options: ["Python", "Java", "C++", "JavaScript"],
+            answer: "JavaScript"
+        },
+        {
+            question: "2 + 2 = ?",
+            options: ["3", "4", "5", "6"],
+            answer: "4"
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        const questionData = quizData[currentQuestion];
+        document.getElementById("question").innerText = questionData.question;
+
+        const optionsContainer = document.getElementById("options");
+        optionsContainer.innerHTML = "";
+
+        questionData.options.forEach(option => {
+            const button = document.createElement("button");
+            button.innerText = option;
+            button.classList.add("option");
+            button.onclick = () => selectAnswer(option);
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    function selectAnswer(selected) {
+        if (selected === quizData[currentQuestion].answer) {
+            score++;
+        }
+    }
+
+    function nextQuestion() {
+        currentQuestion++;
+
+        if (currentQuestion < quizData.length) {
+            loadQuestion();
+        } else {
+            document.getElementById("quiz").innerHTML = 
+                "<h3>Quiz Completed!</h3><p>Your Score: " + score + "/" + quizData.length + "</p>";
+        }
+    }
+
+    loadQuestion();
+
+</script>
+
+</body>
+</html>
